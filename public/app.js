@@ -96,6 +96,7 @@
   }
   const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
   const chime = (vol) => bell(pick(SCALE), 0, vol);
+  const buzz = (ms = 8) => { if (!muted && navigator.vibrate) navigator.vibrate(ms); };
   const fanfare = () => [0, 2, 4, 6].forEach((i, k) => bell(SCALE[i], k * 0.11, 0.1));
 
   // ---------- 描画：ツリー ----------
@@ -218,6 +219,7 @@
   function drawOrn(o, pop, delay = 0) {
     const type = TYPES.find((t) => t.id === o.t) || TYPES[0];
     const g = mk('g', { class: 'orn' + (pop ? ' pop' : ''), transform: `translate(${o.x} ${o.y})` });
+    mk('circle', { r: 15, fill: 'transparent' }, g); // 指で掴みやすいように判定を広げる
     const inner = mk('g', { class: 'orn-inner' }, g);
     if (delay) inner.style.animationDelay = `${delay}ms`;
     if (type.ball) {
@@ -241,6 +243,7 @@
     }
     state.orns.push(drawOrn({ t, x, y }, true));
     chime();
+    buzz();
     afterChange();
   }
 
@@ -306,6 +309,12 @@
       return;
     }
     chime(moved ? 0.08 : 0.12);
+    if (!moved) {
+      o.el.classList.remove('wiggle');
+      void o.el.getBBox();
+      o.el.classList.add('wiggle');
+      setTimeout(() => o.el.classList.remove('wiggle'), 700);
+    }
     afterChange();
   }
   svg.addEventListener('pointerup', endDrag);
@@ -328,6 +337,7 @@
     setStar(!state.star);
     if (state.star) {
       fanfare();
+      buzz([15, 40, 15]);
       const r = starG.getBoundingClientRect();
       confetti(r.left + r.width / 2, r.top + r.height / 2, 40, ['#ffd84d', '#fff3b0', '#ffffff']);
     } else {
@@ -516,6 +526,7 @@
     if (sleigh.classList.contains('caught')) return;
     sleigh.classList.add('caught');
     state.santa++;
+    buzz([20, 50, 20, 50, 40]);
     $('#santaCount').textContent = state.santa;
     save();
     fanfare();
@@ -627,7 +638,15 @@
     requestAnimationFrame(frame);
   }
 
-  addEventListener('resize', resize);
+  // 「星をタップ」の吹き出しを、実際の星の右横に合わせる
+  function placeStarHint() {
+    const hint = $('#starHint');
+    const stage = hint.parentElement.getBoundingClientRect();
+    const star = starG.getBoundingClientRect();
+    hint.style.left = `${star.right - stage.left - 4}px`;
+    hint.style.top = `${star.top - stage.top + star.height / 2 - 12}px`;
+  }
+  addEventListener('resize', () => { resize(); placeStarHint(); });
   addEventListener('pointermove', (e) => {
     if (lastX !== null) targetWind = clamp(targetWind + (e.clientX - lastX) * 0.05, -5, 5);
     lastX = e.clientX;
@@ -666,7 +685,11 @@
   } else if (local) {
     apply(local, true);
   }
+  if (!shared && !local && matchMedia('(max-width: 700px)').matches) {
+    setTimeout(() => toast('下から飾りを選んで、ツリーをタップ！🎄'), 800);
+  }
   updateSoundBtn();
   resize();
+  placeStarHint();
   requestAnimationFrame(frame);
 })();
