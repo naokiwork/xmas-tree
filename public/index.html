@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>わたしのクリスマスツリー</title>
+  <meta name="description" content="飾って、光らせて、シェアしよう。ブラウザで遊べるクリスマスツリー。">
+  <meta property="og:title" content="わたしのクリスマスツリー 🎄">
+  <meta property="og:description" content="飾って、光らせて、シェアしよう。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="moon" aria-hidden="true"></div>
+
+  <header class="top">
+    <h1>🎄 わたしのクリスマスツリー</h1>
+    <p id="countdown" class="countdown">&nbsp;</p>
+  </header>
+
+  <main class="main">
+    <div class="stage">
+      <svg id="tree" viewBox="0 0 300 430" role="img" aria-label="クリスマスツリー">
+        <defs>
+          <radialGradient id="gRed" cx="35%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#e01e37"/><stop offset="1" stop-color="#7a0010"/>
+          </radialGradient>
+          <radialGradient id="gGold" cx="35%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#f4b400"/><stop offset="1" stop-color="#8a5a00"/>
+          </radialGradient>
+          <radialGradient id="gBlue" cx="35%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#b8e0ff"/><stop offset=".45" stop-color="#2a7de1"/><stop offset="1" stop-color="#0b2e6b"/>
+          </radialGradient>
+          <radialGradient id="gSilver" cx="35%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9d1d9"/><stop offset="1" stop-color="#5d6773"/>
+          </radialGradient>
+          <linearGradient id="gLeaf" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#34a85c"/><stop offset="1" stop-color="#14532d"/>
+          </linearGradient>
+          <linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8b5a2b"/><stop offset="1" stop-color="#5c3a1a"/>
+          </linearGradient>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <ellipse class="ground" cx="150" cy="412" rx="148" ry="16"/>
+        <rect x="132" y="336" width="36" height="52" rx="4" fill="url(#gTrunk)"/>
+        <g id="foliage"></g>
+        <g id="lights"></g>
+        <g id="ornaments"></g>
+        <g id="star" tabindex="0" role="button" aria-label="星を光らせる"></g>
+        <g id="presents"></g>
+      </svg>
+      <div class="star-hint" id="starHint">⭐ 星をタップ！</div>
+    </div>
+
+    <section class="panel">
+      <div class="palette" id="palette" role="toolbar" aria-label="飾りを選ぶ"></div>
+      <div class="actions">
+        <button id="btnLights" type="button">💡 ライト</button>
+        <button id="btnShare" type="button">🔗 シェア</button>
+        <button id="btnReset" type="button">🧹 リセット</button>
+        <button id="btnSound" type="button" aria-label="サウンドのオン/オフ">🔊</button>
+      </div>
+      <p class="status">飾り <b id="count">0</b> 個 ・ 🎅 キャッチ <b id="santaCount">0</b> 回</p>
+      <p class="hint">飾りを選んでツリーをタップ。ドラッグで移動、ツリーの外へ出すと外れます。<br>プレゼントや夜空、空を飛ぶアレもタップしてみてね。</p>
+    </section>
+  </main>
+
+  <div class="sleigh" id="sleigh" hidden><span>🦌🦌🛷</span></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="modal-emoji" id="mEmoji"></div>
+      <h2 id="mTitle"></h2>
+      <p id="mText"></p>
+      <button id="mClose" type="button">とじる</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>Made with ❄️ and ☕</footer>
+  <script src="app.js"></script>
+</body>
+</html>
