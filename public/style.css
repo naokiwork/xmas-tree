@@ -211,3 +211,16 @@ button, a, [role="button"] { -webkit-touch-callout: none; }
   h1 { font-size: 1rem; }
   .countdown { font-size: .72rem; }
 }
+
+/* おもちゃ箱（ほかのクリスマスアプリ）へのリンク */
+.hub-link { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 12px; color: inherit; opacity: .85; font-size: .88rem; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+.hub-link:hover { opacity: 1; }
+.modal .hub-link, .modal-card .hub-link { display: flex; margin: 10px auto 0; }
+.hub-foot { text-align: center; margin: 8px 0 0; }
+
+.hub-corner {
+  position: absolute; z-index: 5; top: calc(10px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left));
+  width: 40px; height: 40px; border-radius: 50%; display: none; place-items: center; font-size: 1.2rem; text-decoration: none;
+  background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+}
+@media (max-width: 700px), (max-height: 560px) and (orientation: landscape) { .hub-corner { display: grid; } }

@@ -11,14 +11,23 @@
   <title>わたしのクリスマスツリー</title>
   <meta name="description" content="飾って、光らせて、シェアしよう。ブラウザで遊べるクリスマスツリー。">
   <meta property="og:title" content="わたしのクリスマスツリー 🎄">
+  <meta property="og:image" content="https://xmas-tree.naokiondawork.workers.dev/og.png">
+  <meta property="og:url" content="https://xmas-tree.naokiondawork.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xmas-tree.naokiondawork.workers.dev/og.png">
   <meta property="og:description" content="飾って、光らせて、シェアしよう。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="ツリー">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="moon" aria-hidden="true"></div>
 
+  <a class="hub-corner" href="https://xmas-hub.naokiondawork.workers.dev/" aria-label="ほかのクリスマスアプリ（おもちゃ箱）">🎁</a>
   <header class="top">
     <h1>🎄 わたしのクリスマスツリー</h1>
     <p id="countdown" class="countdown">&nbsp;</p>
@@ -87,7 +96,7 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <footer>Made with ❄️ and ☕</footer>
+  <footer><a class="hub-link" href="https://xmas-hub.naokiondawork.workers.dev/">🎁 ほかのクリスマスアプリ</a><br>Made with ❄️ and ☕</footer>
   <script src="app.js?v=3"></script>
 </body>
 </html>
