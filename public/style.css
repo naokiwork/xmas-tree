@@ -118,7 +118,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
 @keyframes fly { from { transform: translateX(105vw); } to { transform: translateX(-40vw); } }
 
 /* --- modal / toast / confetti --- */
-.modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(5, 10, 30, .6); backdrop-filter: blur(3px); }
+.modal { position: fixed; inset: 0; z-index: 20; display: flex; overflow-y: auto; overscroll-behavior: contain; background: rgba(5, 10, 30, .6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .modal[hidden] { display: none; }
 .modal-card {
   width: min(88vw, 340px); padding: 24px 22px; text-align: center; border-radius: 22px;
@@ -197,4 +197,17 @@ footer { text-align: center; font-size: .75rem; opacity: .5; padding-bottom: 16p
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---- スマホ・Safari 共通の調整 ---- */
+/* iOS の文字の自動拡大と、ダブルタップでの拡大を止める */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+/* ボタンの長押しでコピーなどのメニューが出ないように */
+button, a, [role="button"] { -webkit-touch-callout: none; }
+/* 画面が低い端末でも、ポップアップの上下が切れずにスクロールできるように */
+.modal > * { margin: auto; flex-shrink: 0; }
+@media (max-width: 360px) {
+  .top { padding-left: 40px; padding-right: 40px; }
+  h1 { font-size: 1rem; }
+  .countdown { font-size: .72rem; }
 }
